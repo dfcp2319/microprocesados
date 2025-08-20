@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Microcontroladores · Equipos y Sistemas Microprocesados</title>
+  <meta name="description" content="Recurso digital interactivo para Segundo de Bachillerato Técnico (Ecuador): Microcontroladores - Introducción, Entradas y Salidas." />
+  <style>
+    :root{
+      --bg: #0b0c0f;
+      --panel: #12141a;
+      --muted: #9aa4b2;
+      --text: #e6e9ef;
+      --brand: #4cc9f0;
+      --accent: #80ffdb;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --card: #171a22;
+      --border: #242a35;
+      --hl: #0ea5e9;
+    }
+    [data-theme="light"]{
+      --bg: #f7fafc;
+      --panel: #ffffff;
+      --muted: #4b5563;
+      --text: #0b1220;
+      --brand: #2563eb;
+      --accent: #10b981;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --hl: #0ea5e9;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background:linear-gradient(180deg, var(--bg), color-mix(in oklab, var(--bg) 92%, #000 8%));
+    }
+    header{
+      position:sticky; top:0; z-index:50;
+      background:linear-gradient(135deg, color-mix(in oklab, var(--brand) 35%, var(--panel) 65%), var(--panel));
+      border-bottom:1px solid var(--border);
+      backdrop-filter:saturate(1.1) blur(6px);
+    }
+    .wrap{max-width:1100px; margin:auto; padding:1.1rem 1rem}
+    .topbar{display:flex; gap:.8rem; align-items:center; justify-content:space-between}
+    .brand{display:flex; gap:.75rem; align-items:center}
+    .brand .logo{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:radial-gradient(80% 80% at 30% 20%, var(--accent), transparent 60%), linear-gradient(135deg, var(--brand), transparent 60%), var(--panel); box-shadow: 0 4px 20px color-mix(in oklab, var(--brand) 35%, transparent)}
+    .brand h1{font-size:1.05rem; margin:0}
+    nav{display:flex; gap:.35rem; flex-wrap:wrap}
+    .chip{
+      padding:.5rem .7rem; border:1px solid var(--border); border-radius:999px; background:color-mix(in oklab, var(--card) 90%, #000 10%);
+      text-decoration:none; color:var(--text); font-size:.9rem; transition:.2s ease all
+    }
+    .chip:hover{transform:translateY(-1px); border-color:color-mix(in oklab, var(--brand) 40%, var(--border) 60%)}
+    main .container{max-width:1100px; margin: 1rem auto 4rem; padding:0 1rem}
+    .hero{margin:1.25rem 0 1.1rem; padding:1.1rem; border:1px solid var(--border); border-radius:18px; background:linear-gradient(145deg, color-mix(in oklab, var(--panel) 85%, var(--brand) 15%), var(--panel)); display:grid; gap:.6rem}
+    .hero h2{margin:.2rem 0 .3rem; font-size:1.5rem}
+    .muted{color:var(--muted)}
+    .grid{display:grid; gap:1rem}
+    @media (min-width: 900px){ .grid{ grid-template-columns: 1.2fr .8fr } }
+    .card{border:1px solid var(--border); border-radius:16px; background:var(--card); padding:1rem; box-shadow: 0 10px 24px -12px rgba(0,0,0,.35)}
+    .card h3{margin:.2rem 0 .6rem}
+    .list{margin:.3rem 0; padding-left:1.1rem}
+    .list li{margin:.3rem 0}
+    .badge{display:inline-block; font-size:.8rem; padding:.2rem .5rem; border-radius:8px; border:1px solid var(--border); background:color-mix(in oklab, var(--card) 75%, var(--brand) 25%); margin-right:.35rem}
+    .btn{cursor:pointer; padding:.6rem .9rem; border-radius:12px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-weight:600; transition:.2s ease transform, .2s ease background}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.ghost{background:transparent}
+    .actions{display:flex; gap:.5rem; flex-wrap:wrap}
+    section{scroll-margin-top:90px}
+    .code{position:relative; background: #0b1020; color:#e6edf3; border-radius:14px; padding: .85rem 1rem; overflow:auto; border:1px solid #1f2a44}
+    .copy{position:absolute; top:.5rem; right:.5rem}
+    .pill{border:1px solid var(--border); border-radius:999px; padding:.25rem .6rem; font-size:.8rem; background:color-mix(in oklab, var(--card) 92%, var(--brand) 8%)}
+    .callout{border:1px dashed var(--border); border-radius:14px; padding:.8rem; display:flex; gap:.6rem; align-items:flex-start; background:color-mix(in oklab, var(--card) 90%, #fff 10%)}
+    .katex{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+    .accordion details{border:1px solid var(--border); border-radius:14px; padding:.6rem .9rem; background:var(--card)}
+    .accordion details+details{margin-top:.6rem}
+    .accordion summary{cursor:pointer; font-weight:700}
+    .quiz{display:grid; gap:.8rem}
+    .quiz .q{border:1px solid var(--border); border-radius:14px; padding:.8rem}
+    .quiz label{display:block; margin:.35rem 0}
+    .result{padding:.8rem; border-radius:12px; border:1px solid var(--border); background:color-mix(in oklab, var(--card) 85%, var(--accent) 15%); font-weight:600}
+    footer{border-top:1px solid var(--border); color:var(--muted); padding:1.2rem}
+    .toc{display:flex; gap:.5rem; flex-wrap:wrap}
+    .toc a{ text-decoration:none }
+    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono"; font-size:.85rem; padding:.15rem .35rem; border:1px solid var(--border); border-radius:6px; background:color-mix(in oklab, var(--card) 85%, #fff 15%)}
+    .note{font-size:.92rem; color:var(--muted)}
+    .tag{font-size:.75rem; letter-spacing:.02em; color:var(--muted)}
+    @media print{
+      header, .actions, .copy{ display:none !important }
+      body{ background:white }
+      .card, .hero{ box-shadow:none }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⚙️</div>
+        <h1>Microcontroladores · Equipos y Sistemas Microprocesados</h1>
+      </div>
+      <nav>
+        <a class="chip" href="#intro">Introducción</a>
+        <a class="chip" href="#entradas">Entradas</a>
+        <a class="chip" href="#salidas">Salidas</a>
+        <a class="chip" href="#actividades">Actividades</a>
+        <a class="chip" href="#evaluacion">Evaluación</a>
+      </nav>
+      <div class="actions">
+        <button class="btn" id="themeBtn" title="Cambiar tema">🌓 Tema</button>
+        <button class="btn ghost" id="fsBtn" title="Pantalla completa">⛶ Presentación</button>
+        <button class="btn ghost" onclick="window.print()" title="Imprimir">🖨️ Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section id="intro">
+        <div class="hero">
+          <div class="tag">Nivel: 2° Bachillerato Técnico (Ecuador)</div>
+          <h2>📘 Tema: Microcontroladores</h2>
+          <p class="muted">Objetivo: Reconocer qué es un microcontrolador y cómo interactúa con el mundo físico a través de <strong>entradas</strong> (sensores) y <strong>salidas</strong> (actuadores).</p>
+          <div class="toc">
+            <span class="pill">CPU</span>
+            <span class="pill">Memoria</span>
+            <span class="pill">GPIO</span>
+            <span class="pill">Timers</span>
+            <span class="pill">ADC</span>
+            <span class="pill">PWM</span>
+            <span class="pill">UART/I²C/SPI</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>¿Qué es un microcontrolador?</h3>
+            <p>Es un circuito integrado que integra <strong>CPU</strong>, <strong>memoria</strong> (programa y datos) y <strong>periféricos de E/S</strong> en un solo chip. Actúa como un mini-computador embebido en productos y dispositivos.</p>
+            <ul class="list">
+              <li>🧩 <strong>Integrado</strong>: todo en un chip (a diferencia de una PC).</li>
+              <li>⚡ <strong>Bajo consumo</strong> y costo.</li>
+              <li>🔌 <strong>Interactúa</strong> con sensores y actuadores.</li>
+              <li>↻ <strong>Reprogramable</strong> para distintos usos.</li>
+            </ul>
+            <div class="callout">
+              <div>💡</div>
+              <div>
+                <strong>Ejemplos cotidianos:</strong> controles remotos, microondas, lavadoras, vehículos (ECU), sistemas IoT, y plataformas educativas como <em>Arduino</em> o <em>ESP32</em>.
+              </div>
+            </div>
+          </article>
+          <aside class="card">
+            <h3>Resultados de aprendizaje</h3>
+            <ul class="list">
+              <li>Identifica partes y funciones de un microcontrolador.</li>
+              <li>Distingue <em>entradas</em> analógicas y digitales.</li>
+              <li>Configura y prueba <em>salidas</em> digitales y PWM.</li>
+              <li>Realiza una práctica básica con Arduino/Tinkercad.</li>
+            </ul>
+            <p class="note">Tiempo sugerido: 40–50 min.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="entradas" style="margin-top:2rem">
+        <article class="card">
+          <h3>2️⃣ Entradas del microcontrolador</h3>
+          <p>Las <strong>entradas</strong> son señales que el microcontrolador <em>recibe</em> desde el entorno por medio de sensores o dispositivos externos.</p>
+          <div class="grid" style="margin-top:.8rem">
+            <div class="card">
+              <h4>Tipos de entrada</h4>
+              <ul class="list">
+                <li>🔲 <strong>Digital</strong> (0/1, ON/OFF): pulsadores, interruptores, sensores IR con salida digital.</li>
+                <li>📈 <strong>Analógica</strong> (variable): potenciómetro, LDR (luz), termistor (temperatura), micrófono.</li>
+              </ul>
+              <div class="callout"><div>🧠</div><div><strong>ADC (Conversor Analógico–Digital):</strong> transforma voltajes analógicos en números que la CPU puede procesar. En placas como Arduino UNO suele tener 10 bits (valores 0–1023).</div></div>
+            </div>
+            <div class="card">
+              <h4>Lectura de entradas (Arduino)</h4>
+              <p class="tag">Ejemplo: leer un sensor analógico (A0)</p>
+              <div class="code" role="region" aria-label="Código Arduino leer analógico">
+                <button class="btn copy" data-code="code1">Copiar</button>
+<pre id="code1"><code>// Lee un sensor analógico en A0 y envía el valor por Serial
+void setup(){
+  Serial.begin(9600);
+}
+void loop(){
+  int valor = analogRead(A0);  // 0..1023
+  Serial.println(valor);
+  delay(200);
+}
+</code></pre>
+              </div>
+              <p class="tag">Ejemplo: leer un pulsador digital (D2)</p>
+              <div class="code" role="region" aria-label="Código Arduino leer digital">
+                <button class="btn copy" data-code="code2">Copiar</button>
+<pre id="code2"><code>// Pulsador con resistencia pull-up interna
+const int PIN_BTN = 2;
+void setup(){
+  pinMode(PIN_BTN, INPUT_PULLUP); // pulsador a GND
+  Serial.begin(9600);
+}
+void loop(){
+  bool presionado = (digitalRead(PIN_BTN) == LOW);
+  Serial.println(presionado ? "PRESIONADO" : "LIBRE");
+  delay(150);
+}
+</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="accordion" style="margin-top:.8rem">
+            <details>
+              <summary>🧪 Prueba guiada (Simulador)</summary>
+              <ol class="list">
+                <li>Abre un simulador (p. ej. Tinkercad) y coloca: Arduino UNO, <em>pulsador</em> en D2 y <em>LDR</em> en A0 con divisor resistivo.</li>
+                <li>Sube los códigos anteriores y observa en el monitor serial el cambio de valores al presionar/variar luz.</li>
+                <li>Registra lecturas <span class="kbd">mín</span>, <span class="kbd">prom</span>, <span class="kbd">máx</span> para analizar el rango.</li>
+              </ol>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <section id="salidas" style="margin-top:2rem">
+        <article class="card">
+          <h3>3️⃣ Salidas del microcontrolador</h3>
+          <p>Las <strong>salidas</strong> son señales que el microcontrolador <em>envía</em> para accionar dispositivos externos: LED, relés, zumbadores, motores, pantallas, etc.</p>
+          <div class="grid" style="margin-top:.8rem">
+            <div class="card">
+              <h4>Tipos de salida</h4>
+              <ul class="list">
+                <li>🔲 <strong>Digital</strong>: encender/apagar (HIGH/LOW).</li>
+                <li>〰️ <strong>PWM</strong> (modulación por ancho de pulso): simula niveles intermedios para regular brillo o velocidad.</li>
+              </ul>
+              <div class="callout"><div>📌</div><div>En Arduino UNO, los pines con símbolo <strong>~</strong> soportan PWM (por ejemplo: 3, 5, 6, 9, 10, 11).</div></div>
+            </div>
+            <div class="card">
+              <h4>Control de salidas (Arduino)</h4>
+              <p class="tag">Ejemplo: salida digital (LED en D13)</p>
+              <div class="code">
+                <button class="btn copy" data-code="code3">Copiar</button>
+<pre id="code3"><code>// Enciende y apaga un LED en el pin 13
+const int LED = 13;
+void setup(){
+  pinMode(LED, OUTPUT);
+}
+void loop(){
+  digitalWrite(LED, HIGH);
+  delay(500);
+  digitalWrite(LED, LOW);
+  delay(500);
+}
+</code></pre>
+              </div>
+              <p class="tag">Ejemplo: salida PWM (brillo en D9)</p>
+              <div class="code">
+                <button class="btn copy" data-code="code4">Copiar</button>
+<pre id="code4"><code>// Variar brillo de un LED con PWM
+const int LED_PWM = 9;
+void setup(){
+  pinMode(LED_PWM, OUTPUT);
+}
+void loop(){
+  for (int v=0; v<=255; v+=5){
+    analogWrite(LED_PWM, v); // 0..255
+    delay(15);
+  }
+  for (int v=255; v>=0; v-=5){
+    analogWrite(LED_PWM, v);
+    delay(15);
+  }
+}
+</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion" style="margin-top:.8rem">
+            <details>
+              <summary>🧪 Práctica integrada: botón regula LED</summary>
+              <p>Conecta un <strong>potenciómetro</strong> a A0 y un LED al pin D9. El valor analógico (0–1023) se mapea a PWM (0–255).</p>
+              <div class="code">
+                <button class="btn copy" data-code="code5">Copiar</button>
+<pre id="code5"><code>// Potenciómetro (A0) controla el brillo de un LED (D9)
+const int POT = A0;
+const int LED = 9; // PWM
+void setup(){
+  pinMode(LED, OUTPUT);
+}
+void loop(){
+  int lectura = analogRead(POT);      // 0..1023
+  int pwm = map(lectura, 0, 1023, 0, 255);
+  analogWrite(LED, pwm);
+  delay(10);
+}
+</code></pre>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <section id="actividades" style="margin-top:2rem">
+        <div class="card">
+          <h3>🛠️ Actividades y uso del recurso</h3>
+          <ol class="list">
+            <li><strong>Exploración</strong> (5 min): Lluvia de ideas: ¿Qué dispositivos del aula o casa usan microcontroladores?</li>
+            <li><strong>Demostración</strong> (10 min): Leer A0 y D2 (códigos en sección Entradas) y observar en Serial.</li>
+            <li><strong>Laboratorio guiado</strong> (15 min): Control de LED en D13 y PWM en D9.</li>
+            <li><strong>Reto</strong> (10 min): Crear un semáforo simple o un timbre con pulsador y buzzer.</li>
+            <li><strong>Cierre</strong> (5 min): Conclusiones: diferencia entre entradas analógicas vs digitales y entre salida digital vs PWM.</li>
+          </ol>
+          <p class="note">Opcional: realizar todo en simulador si no hay kit físico.</p>
+        </div>
+      </section>
+
+      <section id="evaluacion" style="margin-top:2rem">
+        <article class="card">
+          <h3>🧩 Autoevaluación rápida</h3>
+          <form id="quiz" class="quiz">
+            <div class="q">
+              <p><strong>1.</strong> Un microcontrolador integra en un solo chip:</p>
+              <label><input type="radio" name="q1" value="a"> CPU, memoria y periféricos de E/S</label>
+              <label><input type="radio" name="q1" value="b"> Solo CPU</label>
+              <label><input type="radio" name="q1" value="c"> Solo memoria</label>
+            </div>
+            <div class="q">
+              <p><strong>2.</strong> Una <em>entrada analógica</em> se lee en Arduino con:</p>
+              <label><input type="radio" name="q2" value="a"> digitalRead()</label>
+              <label><input type="radio" name="q2" value="b"> analogRead()</label>
+              <label><input type="radio" name="q2" value="c"> analogWrite()</label>
+            </div>
+            <div class="q">
+              <p><strong>3.</strong> El <em>ADC</em> sirve para:</p>
+              <label><input type="radio" name="q3" value="a"> Convertir señales digitales en analógicas</label>
+              <label><input type="radio" name="q3" value="b"> Convertir señales analógicas en digitales</label>
+              <label><input type="radio" name="q3" value="c"> Aumentar la velocidad de la CPU</label>
+            </div>
+            <div class="q">
+              <p><strong>4.</strong> La señal <em>PWM</em> permite:</p>
+              <label><input type="radio" name="q4" value="a"> Encender/apagar únicamente</label>
+              <label><input type="radio" name="q4" value="b"> Simular niveles intermedios para brillo/velocidad</label>
+              <label><input type="radio" name="q4" value="c"> Medir temperatura</label>
+            </div>
+            <div class="q">
+              <p><strong>5.</strong> ¿Cuál es un ejemplo de actuador?</p>
+              <label><input type="radio" name="q5" value="a"> LDR</label>
+              <label><input type="radio" name="q5" value="b"> Relé</label>
+              <label><input type="radio" name="q5" value="c"> Termistor</label>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" id="check">Calificar</button>
+              <button type="reset" class="btn ghost">Limpiar</button>
+            </div>
+          </form>
+          <div id="result" class="result" style="display:none"></div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Recurso digital · Tema: Microcontroladores · Segundo de Bachillerato Técnico – Ecuador · <span class="muted">Diseño: HTML/CSS/JS nativo</span>
+    </div>
+  </footer>
+
+  <script>
+    // Tema: persistencia en localStorage; respeta preferencia del sistema
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+    document.getElementById('themeBtn').addEventListener('click', ()=>{
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Presentación (pantalla completa)
+    document.getElementById('fsBtn').addEventListener('click', async ()=>{
+      const el = document.documentElement;
+      if (!document.fullscreenElement){
+        try{ await el.requestFullscreen(); }catch(e){ console.warn(e); }
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Copiar código
+    document.querySelectorAll('.btn.copy').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const id = btn.dataset.code;
+        const code = document.getElementById(id).innerText;
+        try{
+          await navigator.clipboard.writeText(code);
+          const old = btn.textContent;
+          btn.textContent = '✔ Copiado';
+          setTimeout(()=> btn.textContent = old, 1400);
+        }catch(e){
+          alert('No se pudo copiar. Selecciona el texto manualmente.');
+        }
+      });
+    });
+
+    // Quiz
+    const correct = { q1:'a', q2:'b', q3:'b', q4:'b', q5:'b' };
+    document.getElementById('check').addEventListener('click', ()=>{
+      let score = 0, total = Object.keys(correct).length;
+      for (const k in correct){
+        const chosen = document.querySelector(`input[name="${k}"]:checked`);
+        if (chosen && chosen.value === correct[k]) score++;
+      }
+      const pct = Math.round(100 * score / total);
+      const box = document.getElementById('result');
+      box.style.display = 'block';
+      box.style.borderColor = pct >= 60 ? 'var(--ok)' : 'var(--err)';
+      box.textContent = `Puntaje: ${score}/${total} (${pct}%). ${pct>=60 ? '¡Bien! Repasa los conceptos finos para subir a 100%.' : 'Repasa Entradas/Salidas y vuelve a intentar.'}`;
+      box.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  </script>
+</body>
+</html>
